@@ -95,7 +95,7 @@ app.post('/order', async (req, res) => {
     id: 'ORD-' + Date.now().toString().slice(-6),
     table, customerName: customerName || 'Guest', customerPhone: customerPhone || '',
     notes: notes || '', items, total, status: 'Pending',
-    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+    timestamp: new Date().toISOString()
   };
   orders.unshift(newOrder);
   await saveOrders(orders);
@@ -145,11 +145,14 @@ app.delete('/api/calls/:id', async (req, res) => {
 // MONTHLY REPORT
 function orderDate(order) {
   if (!order.timestamp) return null;
-  const d = new Date(order.timestamp);
+  const value = String(order.timestamp).trim();
+  const indianMatch = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (indianMatch) {
+    return { day: Number(indianMatch[1]), month: Number(indianMatch[2]), year: Number(indianMatch[3]) };
+  }
+  const d = new Date(value);
   if (!isNaN(d.getTime())) return { day: d.getDate(), month: d.getMonth() + 1, year: d.getFullYear() };
-  const m = String(order.timestamp).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (!m) return null;
-  return { day: Number(m[1]), month: Number(m[2]), year: Number(m[3]) };
+  return null;
 }
 app.get('/api/reports/monthly', async (req, res) => {
   const matched = /^(\d{4})-(\d{2})$/.exec(req.query.month || '');
