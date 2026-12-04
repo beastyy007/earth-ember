@@ -1,0 +1,8 @@
+node_modules/
+*.log
+cloud-config.json
+.env
+.env.*
+!.env.example
+.git-upload-backup/
+github-upload.ps1

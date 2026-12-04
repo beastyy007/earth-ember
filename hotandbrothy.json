@@ -1,0 +1,179 @@
+{
+  "categoryId": "CAT002",
+  "categoryName": "Hot & Brothy",
+  "displayOrder": 2,
+  "items": [
+    {
+      "id": "HB001",
+      "name": "Broccoli & Almond Soup",
+      "description": "Creamy soup prepared with fresh broccoli and roasted almonds.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 1
+    },
+    {
+      "id": "HB002",
+      "name": "Tomato Basil Soup",
+      "description": "Classic tomato soup infused with fresh basil.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 2
+    },
+    {
+      "id": "HB003",
+      "name": "Thai Vegetable Coconut Broth",
+      "description": "Thai-style vegetable broth finished with coconut milk.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 3
+    },
+    {
+      "id": "HB004",
+      "name": "Mutton Yakhani Shorba",
+      "description": "Traditional aromatic mutton broth with Indian spices.",
+      "weight": "180 ML",
+      "foodType": "non_veg",
+      "price": 195,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 18,
+      "displayOrder": 4
+    },
+    {
+      "id": "HB005",
+      "name": "Manchow Soup",
+      "description": "Indo-Chinese soup served with crispy noodles.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true,
+      "variants": [
+        {
+          "name": "Veg",
+          "price": 175
+        },
+        {
+          "name": "Chicken",
+          "price": 195
+        },
+        {
+          "name": "Seafood",
+          "price": 215
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 5
+    },
+    {
+      "id": "HB006",
+      "name": "Sweet Corn Soup",
+      "description": "Sweet corn soup prepared with fresh vegetables.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [
+        {
+          "name": "Veg",
+          "price": 175
+        },
+        {
+          "name": "Chicken",
+          "price": 195
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 6
+    },
+    {
+      "id": "HB007",
+      "name": "Lemon Coriander Soup",
+      "description": "Light soup flavoured with lemon and fresh coriander.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [
+        {
+          "name": "Veg",
+          "price": 175
+        },
+        {
+          "name": "Chicken",
+          "price": 195
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 7
+    },
+    {
+      "id": "HB008",
+      "name": "Indo Chinese Hot & Spicy Soup",
+      "description": "Hot and spicy Indo-Chinese style soup.",
+      "weight": "180 ML",
+      "foodType": "veg",
+      "price": 175,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true,
+      "variants": [
+        {
+          "name": "Veg",
+          "price": 175
+        },
+        {
+          "name": "Chicken",
+          "price": 195
+        },
+        {
+          "name": "Seafood",
+          "price": 215
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 8
+    }
+  ]
+}

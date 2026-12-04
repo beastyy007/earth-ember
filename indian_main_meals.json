@@ -1,0 +1,224 @@
+{
+  "categoryId": "CAT005",
+  "categoryName": "Indian Main Meals",
+  "displayOrder": 5,
+  "items": [
+    {
+      "id": "IMM001",
+      "name": "Aloo Gobi Adrakhi",
+      "description": "Potato & cauliflower cooked with ginger and Indian spices.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 245,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM002",
+      "name": "Paneer Butter Masala",
+      "description": "Paneer cubes in rich tomato butter gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM003",
+      "name": "Kadhai Paneer",
+      "description": "Paneer cooked with onions, capsicum & kadhai spices.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM004",
+      "name": "Paneer Lababdar",
+      "description": "Paneer in creamy Mughlai tomato gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM005",
+      "name": "Palak Paneer",
+      "description": "Paneer cooked in fresh spinach gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM006",
+      "name": "Veg Kolhapuri",
+      "description": "Mixed vegetables in spicy Kolhapuri masala.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 305,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM007",
+      "name": "Veg Jalfrezi",
+      "description": "Seasonal vegetables tossed in tangy tomato gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 305,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM008",
+      "name": "Dum Aloo Kashmiri",
+      "description": "Baby potatoes cooked in Kashmiri style gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 295,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM009",
+      "name": "Malai Kofta",
+      "description": "Soft koftas served in rich creamy gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM010",
+      "name": "Mushroom Masala",
+      "description": "Fresh mushrooms cooked in spicy onion tomato gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM011",
+      "name": "Methi Malai Mutter",
+      "description": "Fenugreek, peas and cream cooked together.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 325,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM012",
+      "name": "Chana Masala",
+      "description": "Punjabi style chickpea curry.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 275,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM013",
+      "name": "Mix Veg",
+      "description": "Seasonal vegetables cooked in traditional Indian gravy.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 295,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM014",
+      "name": "Jeera Aloo",
+      "description": "Potatoes tossed with cumin and Indian spices.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 245,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM015",
+      "name": "Butter Chicken",
+      "description": "Tandoori chicken cooked in creamy tomato butter gravy.",
+      "weight": "400 GMS",
+      "foodType": "non_veg",
+      "price": 395,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true
+    },
+    {
+      "id": "IMM016",
+      "name": "Home Style Chicken Curry",
+      "description": "Traditional homestyle chicken curry.",
+      "weight": "400 GMS",
+      "foodType": "non_veg",
+      "price": 395,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM017",
+      "name": "Chicken Tikka Masala",
+      "description": "Chicken tikka cooked in rich masala gravy.",
+      "weight": "400 GMS",
+      "foodType": "non_veg",
+      "price": 395,
+      "chefRecommended": true,
+      "spicy": true,
+      "available": true
+    },
+    {
+      "id": "IMM018",
+      "name": "Mutton Rara Gosht",
+      "description": "Slow-cooked mutton in rich North Indian gravy.",
+      "weight": "400 GMS",
+      "foodType": "non_veg",
+      "price": 445,
+      "chefRecommended": true,
+      "available": true
+    },
+    {
+      "id": "IMM019",
+      "name": "Lamb Rogan Josh",
+      "description": "Classic Kashmiri lamb curry.",
+      "weight": "400 GMS",
+      "foodType": "non_veg",
+      "price": 445,
+      "chefRecommended": true,
+      "available": true
+    },
+    {
+      "id": "IMM020",
+      "name": "Bengali Fish Curry",
+      "description": "Traditional Bengali fish curry.",
+      "weight": "400 GMS",
+      "foodType": "seafood",
+      "price": 445,
+      "chefRecommended": false,
+      "available": true
+    }
+  ]
+}

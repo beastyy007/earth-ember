@@ -1,0 +1,23 @@
+{
+  "categoryId": "CAT013",
+  "categoryName": "Desserts",
+  "displayOrder": 13,
+  "items": [
+    {
+      "id": "DES001",
+      "name": "Gulab Jamun",
+      "description": "Soft and juicy milk-solid dumplings served warm in sugar syrup.",
+      "weight": "2 PCS",
+      "foodType": "veg",
+      "price": 145,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 5,
+      "displayOrder": 1
+    }
+  ]
+}

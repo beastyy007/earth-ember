@@ -1,0 +1,122 @@
+{
+  "categoryId": "CAT012",
+  "categoryName": "Beverages",
+  "displayOrder": 12,
+  "items": [
+    {
+      "id": "BEV001",
+      "name": "Service of Mineral Water",
+      "description": "Packaged drinking water.",
+      "weight": "1 BOTTLE",
+      "foodType": "veg",
+      "price": 35,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 1,
+      "displayOrder": 1
+    },
+    {
+      "id": "BEV002",
+      "name": "Service of Aerated Beverage Can",
+      "description": "Chilled soft drink can.",
+      "weight": "300 ML",
+      "foodType": "veg",
+      "price": 65,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 1,
+      "displayOrder": 2
+    },
+    {
+      "id": "BEV003",
+      "name": "Fresh Lime Water",
+      "description": "Refreshing fresh lime water.",
+      "weight": "250 ML",
+      "foodType": "veg",
+      "price": 85,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [
+        {
+          "name": "Sweet",
+          "price": 85
+        },
+        {
+          "name": "Salted",
+          "price": 85
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 5,
+      "displayOrder": 3
+    },
+    {
+      "id": "BEV004",
+      "name": "Buttermilk",
+      "description": "Traditional chilled buttermilk.",
+      "weight": "250 ML",
+      "foodType": "veg",
+      "price": 95,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [
+        {
+          "name": "Plain",
+          "price": 95
+        },
+        {
+          "name": "Masala",
+          "price": 95
+        },
+        {
+          "name": "Jeera",
+          "price": 95
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 5,
+      "displayOrder": 4
+    },
+    {
+      "id": "BEV005",
+      "name": "Lassi",
+      "description": "Traditional yogurt based drink.",
+      "weight": "300 ML",
+      "foodType": "veg",
+      "price": 95,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true,
+      "variants": [
+        {
+          "name": "Sweet",
+          "price": 95
+        },
+        {
+          "name": "Salted",
+          "price": 95
+        },
+        {
+          "name": "Kesar",
+          "price": 95
+        }
+      ],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 5,
+      "displayOrder": 5
+    }
+  ]
+}

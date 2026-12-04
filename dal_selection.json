@@ -1,0 +1,55 @@
+{
+  "categoryId": "CAT008",
+  "categoryName": "Dal Selection",
+  "displayOrder": 8,
+  "items": [
+    {
+      "id": "DAL001",
+      "name": "Dal Fry",
+      "description": "Yellow lentils tempered with cumin, garlic and Indian spices.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 245,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 1
+    },
+    {
+      "id": "DAL002",
+      "name": "Lasooni Dal Tadka",
+      "description": "Yellow lentils finished with roasted garlic tadka.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 245,
+      "chefRecommended": true,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 2
+    },
+    {
+      "id": "DAL003",
+      "name": "Dal Palak",
+      "description": "Wholesome lentils cooked with fresh spinach.",
+      "weight": "400 GMS",
+      "foodType": "veg",
+      "price": 275,
+      "chefRecommended": false,
+      "spicy": false,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 3
+    }
+  ]
+}

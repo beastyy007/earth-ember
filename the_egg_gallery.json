@@ -1,0 +1,55 @@
+{
+  "categoryId": "CAT007",
+  "categoryName": "The Egg Gallery",
+  "displayOrder": 7,
+  "items": [
+    {
+      "id": "EGG001",
+      "name": "Boiled Anda Tawa Masala",
+      "description": "Boiled eggs tossed in spicy tawa masala.",
+      "weight": "250 GMS",
+      "foodType": "egg",
+      "price": 235,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 1
+    },
+    {
+      "id": "EGG002",
+      "name": "Egg Pepper Fry",
+      "description": "Eggs stir fried with crushed black pepper and spices.",
+      "weight": "250 GMS",
+      "foodType": "egg",
+      "price": 235,
+      "chefRecommended": false,
+      "spicy": true,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 15,
+      "displayOrder": 2
+    },
+    {
+      "id": "EGG003",
+      "name": "Dhaba Style Anda Curry",
+      "description": "Boiled eggs cooked in authentic dhaba style gravy.",
+      "weight": "400 GMS",
+      "foodType": "egg",
+      "price": 245,
+      "chefRecommended": true,
+      "spicy": true,
+      "available": true,
+      "variants": [],
+      "image": "",
+      "gst": 5,
+      "preparationTime": 18,
+      "displayOrder": 3
+    }
+  ]
+}
