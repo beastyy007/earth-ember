@@ -142,16 +142,23 @@
             badge.className = `rounded-full px-3 py-2 text-xs ${ok ? 'bg-stone-800 text-stone-400' : 'bg-red-500/20 text-red-300'}`;
         }
         function statusName(status) { return status === 'Preparing (Partial)' ? 'Preparing' : (status || 'Pending'); }
+        function parseOrderDate(timestamp) {
+            const value = String(timestamp || '').trim();
+            const indianMatch = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?$/i);
+            if (indianMatch) {
+                let hour = Number(indianMatch[4]);
+                const meridiem = (indianMatch[7] || '').toLowerCase();
+                if (meridiem === 'pm' && hour < 12) hour += 12;
+                if (meridiem === 'am' && hour === 12) hour = 0;
+                const date = new Date(Number(indianMatch[3]), Number(indianMatch[2]) - 1, Number(indianMatch[1]), hour, Number(indianMatch[5]), Number(indianMatch[6] || 0));
+                if (!Number.isNaN(date.getTime())) return date;
+            }
+            const nativeDate = new Date(value);
+            return Number.isNaN(nativeDate.getTime()) ? null : nativeDate;
+        }
         function age(order) {
-            const nativeDate = new Date(order.timestamp);
-            if (!Number.isNaN(nativeDate.getTime())) return Math.max(0, Math.floor((Date.now() - nativeDate.getTime()) / 60000));
-            const match = String(order.timestamp || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s*(\d{1,2}):(\d{2}):(\d{2})\s*(am|pm)$/i);
-            if (!match) return 0;
-            let hour = Number(match[4]);
-            if (match[7].toLowerCase() === 'pm' && hour < 12) hour += 12;
-            if (match[7].toLowerCase() === 'am' && hour === 12) hour = 0;
-            const date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), hour, Number(match[5]), Number(match[6]));
-            return Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
+            const date = parseOrderDate(order.timestamp);
+            return date ? Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000)) : 0;
         }
         function ageStyle(minutes) { return minutes >= 20 ? 'text-red-300 bg-red-500/20 border-red-500/50' : minutes >= 10 ? 'text-yellow-300 bg-yellow-500/20 border-yellow-500/50' : 'text-green-300 bg-green-500/20 border-green-500/50'; }
         function safe(value) { return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[c])); }
