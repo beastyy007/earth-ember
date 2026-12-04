@@ -21,8 +21,6 @@
         .menu-item p { letter-spacing: .04em; }
         .menu-price { color: var(--menu-terracotta); }
         .menu-badge { background: #d8dfc8; color: #31402c; font-size: 9px; padding: 2px 5px; border-radius: 3px; font-weight: 700; white-space: nowrap; }
-        .zomato-link { background: var(--menu-terracotta); color: #fffaf3; transition: transform .2s, background .2s; }
-        .zomato-link:hover { background: #974a36; transform: translateY(-1px); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
@@ -40,7 +38,6 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-             <a class="zomato-link hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold shadow" href="https://www.zomato.com/anand/earth-ember-vivekanad-wadi/order" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Order on Zomato</a>
              <div id="table-badge" class="bg-[#53634a]/30 border border-[#a9b89a]/60 text-[#e1ebd4] px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-inner cursor-pointer" onclick="openTableModal()">
                 <i class="fa-solid fa-utensils"></i> <span id="current-table-text">Table: --</span>
             </div>
