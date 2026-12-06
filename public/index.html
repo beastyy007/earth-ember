@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Earth & Ember | QR Ordering</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --menu-cream: #f8f0e3;
@@ -18,7 +18,8 @@
             --menu-orange: #df6d27;
             --menu-burnt: #9c3d16;
             --menu-gold: #d69a3f;
-            --menu-espresso: #261811;
+            --menu-gold-light: #f6cf8e;
+            --menu-espresso: #23140e;
             --menu-ink: #2b1d16;
             --menu-line: #dec8ad;
         }
@@ -37,27 +38,26 @@
             color: var(--menu-ink);
             background-color: var(--menu-cream);
             background-image:
-                radial-gradient(circle at 0% 0%, rgba(223, 109, 39, 0.16), transparent 34rem),
-                radial-gradient(circle at 100% 18%, rgba(214, 154, 63, 0.18), transparent 30rem),
-                radial-gradient(circle at 50% 100%, rgba(200, 90, 40, 0.12), transparent 36rem),
-                linear-gradient(180deg, #fdf8f0 0%, #f6ebda 52%, #ecddc6 100%);
+                radial-gradient(circle at 0% 0%, rgba(223, 109, 39, 0.14), transparent 36rem),
+                radial-gradient(circle at 100% 18%, rgba(214, 154, 63, 0.16), transparent 32rem),
+                radial-gradient(circle at 50% 100%, rgba(200, 90, 40, 0.11), transparent 38rem),
+                linear-gradient(180deg, #fdf9f2 0%, #f6ebda 52%, #ecddc6 100%);
             background-attachment: fixed;
             overflow-x: hidden;
         }
 
-        /* Subtle royal parchment filigree texture */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             pointer-events: none;
-            opacity: 0.28;
+            opacity: 0.24;
             background-image:
-                radial-gradient(rgba(156, 61, 22, 0.28) 0.65px, transparent 0.65px),
-                radial-gradient(rgba(214, 154, 63, 0.25) 0.65px, #fdf8f0 0.65px);
-            background-size: 26px 26px;
-            background-position: 0 0, 13px 13px;
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 85%);
+                radial-gradient(rgba(156, 61, 22, 0.26) 0.65px, transparent 0.65px),
+                radial-gradient(rgba(214, 154, 63, 0.24) 0.65px, #fdf8f0 0.65px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 88%);
             z-index: -1;
         }
 
@@ -67,8 +67,8 @@
 
         /* Custom Royal Scrollbar */
         ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
             background: #f3e6d3;
@@ -81,17 +81,18 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Royal Header Styling */
+        /* Fine-Dining Header Styling */
         header {
-            background: linear-gradient(125deg, #23140e 0%, #3d2115 48%, #6d3118 82%, #8e411d 100%) !important;
+            background: linear-gradient(125deg, #1f110b 0%, #3a1f13 48%, #682e16 84%, #883d1b 100%) !important;
             border-bottom: 1.5px solid rgba(235, 169, 84, 0.45);
-            box-shadow: 0 12px 34px rgba(45, 22, 11, 0.28), inset 0 -1px 0 rgba(255, 214, 153, 0.18) !important;
+            box-shadow: 0 10px 30px rgba(38, 18, 9, 0.28), inset 0 -1px 0 rgba(255, 214, 153, 0.18) !important;
             backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
 
         header > div {
-            max-width: 1120px !important;
-            min-height: 76px;
+            max-width: 1180px !important;
+            min-height: 74px;
             position: relative;
         }
 
@@ -111,20 +112,22 @@
             height: 2.85rem;
             background: linear-gradient(135deg, #f08838 0%, #c85a28 55%, #8b3311 100%) !important;
             border: 1.5px solid #f7ca7e;
-            box-shadow: 0 6px 18px rgba(200, 90, 40, 0.45), inset 0 1px 2px rgba(255, 245, 224, 0.5);
+            box-shadow: 0 6px 18px rgba(200, 90, 40, 0.45), inset 0 1px 2px rgba(255, 245, 224, 0.55);
             letter-spacing: 0.04em;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            flex-shrink: 0;
         }
 
         header .w-10.h-10:hover {
-            transform: rotate(-4deg) scale(1.04);
+            transform: rotate(-4deg) scale(1.05);
         }
 
         header h1 {
-            font-size: clamp(1.08rem, 2.6vw, 1.45rem);
+            font-size: clamp(1.05rem, 2.5vw, 1.45rem);
             color: #fff8ee;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
             letter-spacing: 0.03em;
+            line-height: 1.15;
         }
 
         header p {
@@ -134,49 +137,50 @@
 
         /* Royal Table Badge */
         #table-badge {
-            background: linear-gradient(135deg, rgba(223, 109, 39, 0.24), rgba(156, 61, 22, 0.34)) !important;
-            border: 1px solid rgba(246, 193, 112, 0.58) !important;
+            background: linear-gradient(135deg, rgba(223, 109, 39, 0.28), rgba(156, 61, 22, 0.38)) !important;
+            border: 1px solid rgba(246, 193, 112, 0.6) !important;
             color: #ffebd0 !important;
             padding: 0.5rem 0.95rem;
-            box-shadow: 0 6px 16px rgba(24, 11, 5, 0.28), inset 0 1px 0 rgba(255, 232, 196, 0.25) !important;
+            box-shadow: 0 6px 16px rgba(24, 11, 5, 0.28), inset 0 1px 0 rgba(255, 232, 196, 0.28) !important;
             transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
         }
 
         #table-badge:hover {
             transform: translateY(-2px);
-            background: linear-gradient(135deg, rgba(223, 109, 39, 0.42), rgba(156, 61, 22, 0.5)) !important;
+            background: linear-gradient(135deg, rgba(223, 109, 39, 0.45), rgba(156, 61, 22, 0.55)) !important;
             border-color: #ffd38c !important;
         }
 
         /* Main Container */
         main {
-            max-width: 1120px !important;
-            padding-top: 1.5rem;
-            padding-bottom: 7.5rem;
+            max-width: 1180px !important;
+            padding-top: 1.35rem;
+            padding-bottom: 8rem;
         }
 
-        /* Royal Menu Masthead Banner */
+        /* Compact Royal Menu Masthead Banner */
         main > section:first-of-type {
             position: relative;
             overflow: hidden;
-            padding: clamp(1.6rem, 4.5vw, 2.8rem) clamp(1.25rem, 4vw, 2.5rem) !important;
-            margin-bottom: 1.5rem !important;
-            border-radius: 28px !important;
-            border: 1.5px solid rgba(214, 154, 63, 0.45) !important;
+            padding: clamp(1.25rem, 3.2vw, 2.1rem) clamp(1.15rem, 3.5vw, 2.25rem) !important;
+            margin-bottom: 1.25rem !important;
+            border-radius: 24px !important;
+            border: 1.5px solid rgba(214, 154, 63, 0.5) !important;
             background:
-                radial-gradient(circle at 18% 15%, rgba(244, 152, 66, 0.28), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(214, 154, 63, 0.26), transparent 50%),
-                linear-gradient(125deg, #2e1810 0%, #6d2e15 48%, #b95322 86%, #d97530 100%) !important;
+                radial-gradient(circle at 15% 15%, rgba(244, 152, 66, 0.3), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(214, 154, 63, 0.28), transparent 50%),
+                linear-gradient(125deg, #27130c 0%, #652912 48%, #b34f1f 86%, #d97530 100%) !important;
             box-shadow:
-                0 20px 44px rgba(74, 34, 14, 0.22),
-                inset 0 1px 0 rgba(255, 228, 184, 0.35);
+                0 16px 36px rgba(74, 34, 14, 0.2),
+                inset 0 1px 0 rgba(255, 228, 184, 0.38);
         }
 
         main > section:first-of-type::before {
             content: '';
             position: absolute;
-            inset: 8px;
-            border-radius: 21px;
+            inset: 7px;
+            border-radius: 18px;
             border: 1px solid rgba(248, 206, 138, 0.32);
             pointer-events: none;
         }
@@ -187,46 +191,46 @@
             right: 5%;
             top: 50%;
             transform: translateY(-50%);
-            font-size: clamp(5rem, 12vw, 9.5rem);
-            color: rgba(255, 224, 174, 0.09);
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            color: rgba(255, 224, 174, 0.08);
             pointer-events: none;
             line-height: 1;
         }
 
         main > section:first-of-type h2 {
             color: #fff6e9 !important;
-            font-size: clamp(2rem, 5.4vw, 3.6rem) !important;
+            font-size: clamp(1.6rem, 4.4vw, 2.85rem) !important;
             line-height: 1.08;
             letter-spacing: 0.07em !important;
-            text-shadow: 0 4px 18px rgba(34, 14, 6, 0.45);
+            text-shadow: 0 4px 18px rgba(34, 14, 6, 0.48);
             position: relative;
             z-index: 1;
         }
 
         main > section:first-of-type p {
-            color: #f6d5a3 !important;
-            font-size: clamp(0.68rem, 1.8vw, 0.82rem) !important;
+            color: #f7d8a8 !important;
+            font-size: clamp(0.62rem, 1.5vw, 0.78rem) !important;
             font-weight: 700;
-            letter-spacing: 0.38em !important;
-            margin-top: 0.65rem !important;
+            letter-spacing: 0.34em !important;
+            margin-top: 0.5rem !important;
             position: relative;
             z-index: 1;
         }
 
         /* Royal Search Items Bar */
         #search-items-wrapper {
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         #search-items-box {
             position: relative;
             display: flex;
             align-items: center;
-            background: linear-gradient(145deg, rgba(255, 253, 249, 0.96), rgba(247, 236, 219, 0.92));
+            background: linear-gradient(145deg, rgba(255, 253, 249, 0.97), rgba(247, 236, 219, 0.94));
             border: 1.5px solid rgba(214, 154, 63, 0.45);
-            border-radius: 18px;
-            padding: 0.25rem 0.65rem 0.25rem 1rem;
-            box-shadow: 0 10px 24px rgba(74, 38, 16, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 0.2rem 0.65rem 0.2rem 1rem;
+            box-shadow: 0 8px 20px rgba(74, 38, 16, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
             transition: all 0.25s ease;
         }
 
@@ -238,7 +242,7 @@
 
         #search-items-box i.fa-magnifying-glass {
             color: var(--menu-terracotta);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             margin-right: 0.7rem;
             flex-shrink: 0;
         }
@@ -248,7 +252,7 @@
             background: transparent;
             border: 0;
             outline: none;
-            padding: 0.68rem 0.25rem;
+            padding: 0.65rem 0.2rem;
             font-size: 0.9rem;
             font-weight: 500;
             color: var(--menu-espresso);
@@ -262,8 +266,8 @@
             display: none;
             align-items: center;
             justify-content: center;
-            width: 2rem;
-            height: 2rem;
+            width: 1.9rem;
+            height: 1.9rem;
             border-radius: 999px;
             background: rgba(223, 109, 39, 0.14);
             color: var(--menu-burnt);
@@ -282,86 +286,318 @@
             color: #fffaf3;
         }
 
-        /* Sticky Category Tabs Bar */
+        /* =========================================================
+           MAIN CATEGORIES HUB GRID (Default View - Clean & Focused)
+           ========================================================= */
+        #main-categories-hub {
+            margin-bottom: 1.5rem;
+            animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #main-categories-hub.hidden-hub {
+            display: none !important;
+        }
+
+        .hub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0 0.25rem;
+        }
+
+        .hub-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+            font-weight: 700;
+            color: var(--menu-espresso);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hub-title::before {
+            content: '✦';
+            color: var(--menu-orange);
+            font-size: 0.9em;
+        }
+
+        .hub-subtitle {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7d5c46;
+            letter-spacing: 0.04em;
+        }
+
+        #categories-hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.95rem;
+        }
+
+        @media (min-width: 640px) {
+            #categories-hub-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.15rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #categories-hub-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.25rem;
+            }
+        }
+
+        .cat-hub-card {
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            background: linear-gradient(155deg, rgba(255, 254, 251, 0.98) 0%, rgba(246, 232, 211, 0.94) 100%);
+            border: 1.5px solid rgba(214, 154, 63, 0.42);
+            border-radius: 22px;
+            padding: 1.25rem 1.1rem;
+            box-shadow:
+                0 10px 26px rgba(72, 37, 15, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 138px;
+        }
+
+        .cat-hub-card::after {
+            content: '';
+            position: absolute;
+            right: -18px;
+            bottom: -18px;
+            width: 78px;
+            height: 78px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(223, 109, 39, 0.14), transparent 70%);
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        .cat-hub-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            border-color: var(--menu-orange);
+            box-shadow: 0 16px 32px rgba(156, 61, 22, 0.15);
+        }
+
+        .cat-hub-card:hover::after {
+            transform: scale(1.35);
+        }
+
+        .cat-hub-card:active {
+            transform: scale(0.97);
+        }
+
+        .cat-hub-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fff0d8 0%, #f9d49b 100%);
+            border: 1px solid rgba(200, 90, 40, 0.28);
+            color: var(--menu-burnt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 4px 12px rgba(156, 61, 22, 0.1);
+            transition: all 0.25s ease;
+        }
+
+        .cat-hub-card:hover .cat-hub-icon {
+            background: linear-gradient(135deg, #df6d27 0%, #9c3d16 100%);
+            color: #fffaf3;
+            transform: scale(1.06);
+        }
+
+        .cat-hub-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.3vw, 1.18rem);
+            font-weight: 700;
+            color: var(--menu-espresso);
+            line-height: 1.25;
+            margin-bottom: 0.35rem;
+        }
+
+        .cat-hub-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--menu-terracotta);
+            margin-top: auto;
+            padding-top: 0.35rem;
+        }
+
+        .cat-hub-arrow {
+            width: 1.55rem;
+            height: 1.55rem;
+            border-radius: 999px;
+            background: rgba(223, 109, 39, 0.12);
+            color: var(--menu-burnt);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            transition: all 0.25s ease;
+        }
+
+        .cat-hub-card:hover .cat-hub-arrow {
+            background: var(--menu-orange);
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        /* =========================================================
+           ACTIVE CATEGORY VIEW (Sticky Bar + Back to Categories)
+           ========================================================= */
+        #category-nav-wrapper {
+            display: none;
+        }
+
+        #category-nav-wrapper.active-nav {
+            display: block;
+        }
+
         main > div.sticky {
-            top: 76px !important;
-            background: rgba(248, 240, 227, 0.88) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(214, 154, 63, 0.35) !important;
+            top: 74px !important;
+            background: rgba(250, 243, 232, 0.94) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(214, 154, 63, 0.42) !important;
             border-radius: 18px;
-            padding: 0.6rem 0.75rem !important;
+            padding: 0.55rem 0.7rem !important;
             margin-left: 0 !important;
             margin-right: 0 !important;
-            margin-bottom: 1.75rem !important;
-            box-shadow: 0 10px 26px rgba(74, 38, 16, 0.08);
+            margin-bottom: 1.35rem !important;
+            box-shadow: 0 10px 26px rgba(74, 38, 16, 0.09);
+        }
+
+        .back-to-cats-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: linear-gradient(135deg, #2b1810 0%, #5a2814 100%) !important;
+            color: #ffebd0 !important;
+            border: 1px solid rgba(246, 193, 112, 0.55) !important;
+            border-radius: 999px !important;
+            padding: 0.5rem 0.95rem !important;
+            font-size: 0.76rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(36, 17, 8, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .back-to-cats-btn:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+        }
+
+        #category-tabs {
+            gap: 0.45rem;
+            align-items: center;
         }
 
         #category-tabs button,
         #category-tabs a {
             border-radius: 999px !important;
             font-weight: 700 !important;
-            letter-spacing: 0.05em;
-            transition: all 0.25s ease !important;
+            font-size: 0.76rem !important;
+            padding: 0.48rem 0.95rem !important;
+            letter-spacing: 0.04em;
+            transition: all 0.22s ease !important;
             border: 1px solid rgba(200, 90, 40, 0.25);
         }
 
         #category-tabs button:hover,
-        #category-tabs a:hover {
+        #category-tabs a:hover,
+        #category-tabs button.active-cat-pill,
+        #category-tabs a.active-cat-pill {
             background: linear-gradient(135deg, #df6d27, #b6491c) !important;
             color: #fffaf2 !important;
             border-color: transparent !important;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 14px rgba(200, 90, 40, 0.28);
+            box-shadow: 0 5px 14px rgba(200, 90, 40, 0.28);
         }
 
-        /* Menu Category Sections & Cards */
+        /* Menu Category Sections (Hidden by default until category selected or searched) */
         #menu-container {
-            display: flex;
+            display: none;
             flex-direction: column;
             gap: 1.75rem !important;
+            animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #menu-container.active-menu-view {
+            display: flex;
         }
 
         .menu-sec {
             position: relative;
-            background: linear-gradient(180deg, rgba(255, 252, 246, 0.92) 0%, rgba(246, 234, 216, 0.86) 100%) !important;
-            border: 1px solid rgba(214, 154, 63, 0.38) !important;
+            background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(246, 234, 216, 0.88) 100%) !important;
+            border: 1px solid rgba(214, 154, 63, 0.4) !important;
             border-radius: 26px !important;
-            padding: clamp(1.15rem, 3vw, 1.85rem) !important;
+            padding: clamp(1.2rem, 3vw, 2rem) !important;
             box-shadow:
                 0 14px 34px rgba(72, 37, 15, 0.07),
-                inset 0 1px 0 rgba(255, 255, 255, 0.85);
-            transition: box-shadow 0.3s ease;
-        }
-
-        .menu-sec:hover {
-            box-shadow:
-                0 18px 40px rgba(72, 37, 15, 0.11),
                 inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
-        /* 2-row / 2-column layout for menu items */
+        .menu-sec.cat-hidden,
+        .menu-sec.search-hidden,
+        .menu-item.search-hidden {
+            display: none !important;
+        }
+
+        /* Responsive Multi-Column Grid for Menu Items */
         .menu-sec > div:last-child,
         .menu-sec .grid,
         .menu-sec .menu-items {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 1rem !important;
+            gap: 1.05rem !important;
+        }
+
+        @media (min-width: 1024px) {
+            .menu-sec > div:last-child,
+            .menu-sec .grid,
+            .menu-sec .menu-items {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 1.15rem !important;
+            }
         }
 
         .menu-section-title {
             color: var(--menu-burnt) !important;
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.2rem, 3vw, 1.65rem);
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
             text-decoration: none !important;
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            padding-bottom: 0.35rem;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.25rem;
             border-bottom: 2px solid var(--menu-orange);
+        }
+
+        .menu-section-title::before {
+            content: '✦';
+            color: var(--menu-gold);
+            font-size: 0.85em;
         }
 
         .menu-subtitle {
@@ -372,83 +608,81 @@
             text-transform: uppercase;
         }
 
-        /* Individual Menu Item Cards */
+        /* Individual Restaurant Menu Dish Cards */
         .menu-item {
-            background: linear-gradient(145deg, rgba(255, 253, 249, 0.96), rgba(249, 239, 224, 0.9)) !important;
-            border: 1px solid rgba(218, 179, 130, 0.45) !important;
+            position: relative;
+            background: linear-gradient(155deg, rgba(255, 254, 251, 0.98), rgba(249, 239, 224, 0.92)) !important;
+            border: 1px solid rgba(218, 179, 130, 0.48) !important;
             border-radius: 18px !important;
-            padding: 1rem 1.05rem !important;
-            box-shadow: 0 4px 14px rgba(68, 34, 14, 0.04) !important;
+            padding: 1.05rem 1.1rem !important;
+            box-shadow: 0 4px 14px rgba(68, 34, 14, 0.045) !important;
             transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .menu-item:hover {
             background: #ffffff !important;
-            border-color: rgba(223, 109, 39, 0.55) !important;
+            border-color: rgba(223, 109, 39, 0.6) !important;
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(156, 61, 22, 0.12) !important;
-        }
-
-        .menu-item.search-hidden {
-            display: none !important;
-        }
-
-        .menu-sec.search-hidden {
-            display: none !important;
+            box-shadow: 0 14px 28px rgba(156, 61, 22, 0.13) !important;
         }
 
         .menu-item h4 {
             color: var(--menu-espresso);
+            font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: clamp(0.86rem, 2.1vw, 1rem);
-            letter-spacing: 0.04em;
+            font-size: clamp(0.95rem, 2.1vw, 1.08rem);
+            letter-spacing: 0.02em;
+            line-height: 1.3;
         }
 
         .menu-item p {
-            color: #6e594b;
-            font-size: 0.76rem;
-            line-height: 1.5;
-            letter-spacing: 0.02em;
+            color: #6b5648;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            letter-spacing: 0.015em;
         }
 
         .menu-price {
             color: var(--menu-terracotta) !important;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
         }
 
         .menu-badge {
-            background: linear-gradient(135deg, #ffe7ba, #f7cf86) !important;
+            background: linear-gradient(135deg, #ffe9c2, #f7cf86) !important;
             color: #6b2e0c !important;
-            border: 1px solid rgba(200, 90, 40, 0.25);
+            border: 1px solid rgba(200, 90, 40, 0.28);
             font-size: 10px !important;
-            padding: 2px 7px !important;
+            padding: 2px 8px !important;
             border-radius: 6px !important;
             font-weight: 700;
             letter-spacing: 0.04em;
             white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(156, 61, 22, 0.1);
         }
 
-        /* Add / Quantity Buttons inside Menu Items */
         .menu-item button {
             transition: all 0.2s ease;
+            min-height: 34px;
         }
         .menu-item button:active {
-            transform: scale(0.95);
+            transform: scale(0.94);
         }
 
         /* Floating Cart Bar */
         #cart-bar {
-            background: linear-gradient(120deg, rgba(35, 20, 13, 0.97) 0%, rgba(69, 34, 19, 0.97) 60%, rgba(114, 49, 21, 0.97) 100%) !important;
-            border-top: 1.5px solid rgba(244, 179, 88, 0.45) !important;
-            box-shadow: 0 -14px 36px rgba(36, 17, 8, 0.28) !important;
+            background: linear-gradient(120deg, rgba(31, 17, 11, 0.97) 0%, rgba(69, 34, 19, 0.97) 60%, rgba(114, 49, 21, 0.97) 100%) !important;
+            border-top: 1.5px solid rgba(244, 179, 88, 0.5) !important;
+            box-shadow: 0 -14px 36px rgba(36, 17, 8, 0.32) !important;
             backdrop-filter: blur(18px);
-            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+            -webkit-backdrop-filter: blur(18px);
+            padding-bottom: max(0.9rem, env(safe-area-inset-bottom));
         }
 
         #cart-bar > div {
-            max-width: 1120px !important;
+            max-width: 1180px !important;
         }
 
         #cart-bar .bg-amber-600 {
@@ -463,8 +697,8 @@
         #cart-bar button {
             background: linear-gradient(135deg, #f38c38 0%, #c85a28 100%) !important;
             color: #fffaf3 !important;
-            border: 1px solid rgba(255, 223, 173, 0.55);
-            box-shadow: 0 8px 20px rgba(200, 90, 40, 0.38);
+            border: 1px solid rgba(255, 223, 173, 0.6);
+            box-shadow: 0 8px 20px rgba(200, 90, 40, 0.4);
             transition: all 0.25s ease;
         }
 
@@ -473,15 +707,15 @@
             filter: brightness(1.08);
         }
 
-        /* Call Waiter Floating Button — always showing full text */
+        /* Call Waiter Floating Button */
         .fixed.bottom-20.right-4 button {
             background: linear-gradient(135deg, #f38c38 0%, #c85a28 100%) !important;
             color: #fffaf3 !important;
             border: 2px solid #ffe0ad !important;
             border-radius: 999px !important;
-            padding: 0.7rem 1.05rem !important;
+            padding: 0.72rem 1.1rem !important;
             gap: 0.45rem !important;
-            box-shadow: 0 12px 28px rgba(156, 61, 22, 0.38) !important;
+            box-shadow: 0 12px 28px rgba(156, 61, 22, 0.4) !important;
         }
 
         .fixed.bottom-20.right-4 button i {
@@ -496,14 +730,9 @@
             overflow: visible !important;
             padding-left: 0.15rem !important;
             padding-right: 0.15rem !important;
-            font-size: 0.78rem !important;
+            font-size: 0.8rem !important;
             font-weight: 700 !important;
             letter-spacing: 0.03em;
-        }
-
-        .fixed.bottom-20.right-4 button:hover {
-            filter: brightness(1.08);
-            transform: translateY(-2px);
         }
 
         /* Modals & Drawers Royal Theme */
@@ -511,8 +740,8 @@
         #call-modal > div,
         #success-modal > div {
             background: linear-gradient(180deg, #fffdf9 0%, #f8ede0 100%) !important;
-            border: 1.5px solid rgba(214, 154, 63, 0.45) !important;
-            box-shadow: 0 24px 60px rgba(36, 17, 8, 0.35) !important;
+            border: 1.5px solid rgba(214, 154, 63, 0.48) !important;
+            box-shadow: 0 24px 60px rgba(36, 17, 8, 0.38) !important;
         }
 
         #table-modal .bg-amber-100,
@@ -528,6 +757,7 @@
             background: #fffaf3;
             color: #2b1d16;
             font-weight: 700;
+            padding: 0.75rem 0.5rem;
             transition: all 0.2s ease;
         }
 
@@ -548,7 +778,7 @@
         #cart-drawer > div {
             background: #fdf8f1 !important;
             border-left: 1.5px solid rgba(214, 154, 63, 0.45);
-            box-shadow: -18px 0 50px rgba(32, 15, 7, 0.32) !important;
+            box-shadow: -18px 0 50px rgba(32, 15, 7, 0.34) !important;
         }
 
         #cart-drawer > div > div:first-child {
@@ -568,7 +798,7 @@
             background: #ffffff !important;
             border: 1px solid #e5d1b8 !important;
             border-radius: 16px !important;
-            padding: 0.75rem !important;
+            padding: 0.8rem !important;
             box-shadow: 0 4px 12px rgba(74, 38, 16, 0.05);
         }
 
@@ -590,7 +820,7 @@
 
         #cart-drawer button[onclick*="kitchen"] {
             background: linear-gradient(135deg, #df6d27 0%, #9c3d16 100%) !important;
-            border: 1px solid rgba(255, 214, 158, 0.4);
+            border: 1px solid rgba(255, 214, 158, 0.45);
         }
 
         #success-modal button[onclick*="closeSuccessModal"] {
@@ -601,13 +831,14 @@
         /* Royal Footer */
         footer {
             background: linear-gradient(180deg, #28170f 0%, #1b0f0a 100%) !important;
-            border-top: 1.5px solid rgba(214, 154, 63, 0.4) !important;
+            border-top: 1.5px solid rgba(214, 154, 63, 0.42) !important;
             color: #d7bfa2 !important;
+            padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 4.5rem));
         }
 
         footer p.font-serif {
             color: #ffdfad !important;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             letter-spacing: 0.04em;
         }
 
@@ -615,84 +846,98 @@
             color: #f4a442 !important;
         }
 
-        /* Full Responsive Adjustments */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive Adjustments */
         @media (max-width: 768px) {
             main {
-                padding-left: 0.85rem !important;
-                padding-right: 0.85rem !important;
+                padding-left: 0.9rem !important;
+                padding-right: 0.9rem !important;
                 padding-top: 1rem;
             }
 
             main > section:first-of-type {
-                border-radius: 22px !important;
-                margin-bottom: 1.15rem !important;
+                border-radius: 20px !important;
+                margin-bottom: 1rem !important;
             }
 
             main > div.sticky {
                 top: 72px !important;
-                border-radius: 14px;
+                border-radius: 15px;
                 padding: 0.5rem 0.6rem !important;
-                margin-bottom: 1.2rem !important;
+                margin-bottom: 1.15rem !important;
             }
 
             .menu-sec {
                 border-radius: 20px !important;
-                padding: 1rem !important;
+                padding: 1.05rem !important;
             }
         }
 
         @media (max-width: 640px) {
             header > div {
-                min-height: 68px;
+                min-height: 66px;
                 padding-left: 0.85rem !important;
                 padding-right: 0.85rem !important;
             }
 
             header .w-10.h-10 {
-                width: 2.45rem;
-                height: 2.45rem;
-                font-size: 0.95rem;
+                width: 2.4rem;
+                height: 2.4rem;
+                font-size: 0.92rem;
             }
 
             header h1 {
-                font-size: 1rem;
+                font-size: 0.98rem;
             }
 
             header p {
-                font-size: 0.65rem;
+                font-size: 0.64rem;
             }
 
             #table-badge {
-                padding: 0.4rem 0.7rem;
-                font-size: 0.7rem;
+                padding: 0.42rem 0.72rem;
+                font-size: 0.72rem;
             }
 
             main > div.sticky {
-                top: 68px !important;
+                top: 66px !important;
             }
 
             main > section:first-of-type p {
-                letter-spacing: 0.24em !important;
+                letter-spacing: 0.22em !important;
             }
 
-            #search-items-box {
-                border-radius: 15px;
-                padding: 0.15rem 0.5rem 0.15rem 0.85rem;
+            .cat-hub-card {
+                padding: 1.05rem 0.95rem;
+                min-height: 124px;
+                border-radius: 18px;
             }
 
-            #menu-search-input {
-                padding: 0.6rem 0.2rem;
-                font-size: 0.85rem;
+            .cat-hub-icon {
+                width: 2.4rem;
+                height: 2.4rem;
+                font-size: 1rem;
+                margin-bottom: 0.7rem;
             }
 
             .menu-sec > div:last-child,
             .menu-sec .grid,
             .menu-sec .menu-items {
-                gap: 0.7rem !important;
+                gap: 0.75rem !important;
             }
 
             .menu-item {
-                padding: 0.8rem 0.75rem !important;
+                padding: 0.85rem 0.8rem !important;
                 border-radius: 15px !important;
             }
 
@@ -705,22 +950,31 @@
                 height: auto !important;
                 max-height: 92dvh !important;
                 border-left: 0;
-                border-top: 1.5px solid rgba(214, 154, 63, 0.5);
+                border-top: 1.5px solid rgba(214, 154, 63, 0.55);
                 border-top-left-radius: 26px;
                 border-top-right-radius: 26px;
             }
 
             .fixed.bottom-20.right-4 {
-                bottom: 5.3rem;
+                bottom: calc(5.25rem + env(safe-area-inset-bottom));
                 right: 0.75rem;
             }
 
             .fixed.bottom-20.right-4 button {
-                padding: 0.62rem 0.9rem !important;
+                padding: 0.62rem 0.92rem !important;
             }
 
             .fixed.bottom-20.right-4 button span {
-                font-size: 0.72rem !important;
+                font-size: 0.74rem !important;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .menu-sec > div:last-child,
+            .menu-sec .grid,
+            .menu-sec .menu-items {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 0.75rem !important;
             }
         }
     </style>
@@ -729,19 +983,19 @@
 
     <!-- Top Header -->
     <header class="bg-[#2b211d] text-[#fffaf3] sticky top-0 z-40 shadow-md">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 min-w-0 cursor-pointer" onclick="window.showAllCategoriesHub && window.showAllCategoriesHub()">
                 <div class="w-10 h-10 rounded-full bg-[#b65f45] flex items-center justify-center font-serif text-xl font-bold text-white shadow">E&amp;E</div>
-                <div>
-                    <h1 class="text-lg font-bold tracking-wide">Earth &amp; Ember</h1>
-                    <p class="text-xs text-stone-400">Anand, Gujarat • Authentic Italian</p>
+                <div class="truncate">
+                    <h1 class="text-lg font-bold tracking-wide truncate">Earth &amp; Ember</h1>
+                    <p class="text-xs text-stone-400 truncate">Anand, Gujarat • Authentic Italian</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-             <div id="table-badge" class="bg-[#53634a]/30 border border-[#a9b89a]/60 text-[#e1ebd4] px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-inner cursor-pointer" onclick="openTableModal()">
-                <i class="fa-solid fa-utensils"></i> <span id="current-table-text">Table: --</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <div id="table-badge" class="bg-[#53634a]/30 border border-[#a9b89a]/60 text-[#e1ebd4] px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-inner cursor-pointer" onclick="openTableModal()">
+                    <i class="fa-solid fa-utensils"></i> <span id="current-table-text">Table: --</span>
+                </div>
             </div>
-             </div>
         </div>
     </header>
 
@@ -780,7 +1034,7 @@
                 <input
                     type="search"
                     id="menu-search-input"
-                    placeholder="Search items..."
+                    placeholder="Search any dish across menu..."
                     autocomplete="off"
                     oninput="window.filterMenuItems && window.filterMenuItems(this.value)"
                 />
@@ -795,24 +1049,36 @@
             </div>
         </div>
 
-        <!-- Category Navigation Tabs -->
-        <div class="sticky top-[65px] bg-[#FAF7F2]/95 backdrop-blur z-30 py-2 mb-6 -mx-4 px-4 overflow-x-auto no-scrollbar border-b border-stone-200">
-            <div class="flex space-x-2 min-w-max" id="category-tabs">
+        <!-- MAIN CATEGORIES HUB (Visible initially so full menu doesn't clutter screen) -->
+        <div id="main-categories-hub">
+            <div class="hub-header">
+                <h3 class="hub-title">Explore Menu</h3>
+                <span class="hub-subtitle" id="hub-cat-count">Select a category</span>
+            </div>
+            <div id="categories-hub-grid">
+                <!-- Auto-populated from your menuData/menu-container -->
+            </div>
+        </div>
+
+        <!-- Category Navigation Tabs (Appears when a category is opened) -->
+        <div id="category-nav-wrapper" class="sticky top-[65px] bg-[#FAF7F2]/95 backdrop-blur z-30 py-2 mb-6 -mx-4 px-4 overflow-x-auto no-scrollbar border-b border-stone-200">
+            <div class="flex space-x-2 min-w-max items-center" id="category-tabs">
                 <!-- Dynamically populated -->
             </div>
         </div>
 
-        <!-- Menu Items Grid -->
+        <!-- Menu Items Grid (Shows only selected category or search results) -->
         <div id="menu-container" class="space-y-10">
             <!-- Dynamically populated category sections -->
         </div>
 
     </main>
+
     <!-- Floating Cart Bar (Mobile bottom bar) -->
     <div id="cart-bar" class="fixed bottom-0 left-0 right-0 bg-stone-900 text-white p-4 shadow-2xl border-t border-stone-800 z-40 transform translate-y-full transition-transform duration-300">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="window.toggleCartDrawer && window.toggleCartDrawer()">
-                <div class="relative bg-amber-600 w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md">
+                <div class="relative bg-amber-600 w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md shrink-0">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-stone-900">0</span>
                 </div>
@@ -821,15 +1087,14 @@
                     <p class="text-lg font-bold font-serif text-amber-400" id="cart-bar-total">₹0</p>
                 </div>
             </div>
-            <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
+            <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-5 sm:px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm shrink-0">
                 <span>View Cart</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
 
-
-    <footer class="bg-stone-900 text-stone-400 py-6 text-center text-xs border-t border-stone-800">
+    <footer class="bg-stone-900 text-stone-400 py-6 px-4 text-center text-xs border-t border-stone-800">
         <p class="font-serif text-stone-300 text-sm mb-1">Earth & Ember</p>
         <p>Sundaram, Anand - Vidyanagar Rd, Vivekanand Wadi, Anand, Gujarat</p>
         <p class="mt-2 text-stone-500">© 2026 Earth & Ember • All rights reserved.</p> 
@@ -838,9 +1103,6 @@
             <a href="kds.html" target="_blank" class="text-amber-500 hover:underline font-semibold">🖥️ Open Kitchen Display System (KDS)</a>
         </div>
     </footer>
-
-    <script type="module" src="menuData.js"></script>
-    <script type="module" src="app.js"></script>
 
     <!-- Call Waiter Floating Button -->
     <div class="fixed bottom-20 right-4 z-40">
@@ -883,39 +1145,285 @@
             </button>
         </div>
     </div>
-    
+
+    <!-- Full Cart Drawer Modal -->
+    <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 flex justify-end hidden backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl transform transition-transform duration-300">
+            <!-- Drawer Header -->
+            <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-stone-50 shrink-0">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-amber-700 text-lg"></i>
+                    <h2 class="font-serif font-bold text-lg text-stone-900">Your Order Cart</h2>
+                </div>
+                <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4" id="cart-items-container">
+                <!-- Cart items list -->
+            </div>
+
+            <!-- Customer Details & Order Notes -->
+            <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-3 shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Your Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="cust-name" placeholder="Required" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Phone Number <span class="text-red-500">*</span></label>
+                        <input type="tel" id="cust-phone" placeholder="Required (10 digits)" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Special Cooking Instructions</label>
+                    <input type="text" id="cust-notes" placeholder="e.g. Less spicy, extra cheese..." class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Drawer Footer / Checkout -->
+            <div class="p-4 border-t border-stone-200 bg-white space-y-3 shrink-0" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-stone-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-base text-stone-900 border-t pt-1.5">
+                        <span>Grand Total</span>
+                        <span id="cart-grand-total" class="text-amber-700">₹0</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <button onclick="window.placeOrder && window.placeOrder('kitchen')" class="bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-bell-concierge"></i> Send to Kitchen
+                    </button>
+                    <button onclick="window.placeOrder && window.placeOrder('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-stone-900">Order Placed!</h3>
+            <p class="text-xs text-stone-600" id="success-message">Your order has been successfully sent to the kitchen.</p>
+            <div class="bg-stone-50 p-3 rounded-2xl text-xs text-stone-500 border border-stone-200" id="success-order-id">
+                Order ID: #ORD-12345
+            </div>
+            <button onclick="window.closeSuccessModal && window.closeSuccessModal()" class="w-full bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold py-3 rounded-xl text-sm shadow transition">
+                Order More Items
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="menuData.js"></script>
+    <script type="module" src="app.js"></script>
+
     <script>
-        window.filterMenuItems = function (query) {
-            const q = (query || '').trim().toLowerCase();
-            const clearBtn = document.getElementById('menu-search-clear');
-            if (clearBtn) {
-                clearBtn.classList.toggle('visible', q.length > 0);
+        (function () {
+            let activeCategoryIndex = null;
+
+            function getCategoryIcon(title) {
+                const t = title.toLowerCase();
+                if (t.includes('pizza') || t.includes('wood')) return 'fa-pizza-slice';
+                if (t.includes('pasta') || t.includes('risotto') || t.includes('noodle')) return 'fa-bowl-food';
+                if (t.includes('soup')) return 'fa-mug-hot';
+                if (t.includes('salad') || t.includes('healthy')) return 'fa-leaf';
+                if (t.includes('starter') || t.includes('appetizer') || t.includes('bruschetta') || t.includes('garlic')) return 'fa-bread-slice';
+                if (t.includes('burger') || t.includes('sandwich') || t.includes('panini')) return 'fa-burger';
+                if (t.includes('drink') || t.includes('beverage') || t.includes('mocktail') || t.includes('shake') || t.includes('coffee') || t.includes('tea')) return 'fa-martini-glass-citrus';
+                if (t.includes('dessert') || t.includes('sweet') || t.includes('cake') || t.includes('ice')) return 'fa-ice-cream';
+                if (t.includes('sizzler') || t.includes('main') || t.includes('grill')) return 'fa-fire-burner';
+                return 'fa-utensils';
             }
 
-            const sections = document.querySelectorAll('#menu-container .menu-sec');
-            sections.forEach((sec) => {
-                const items = sec.querySelectorAll('.menu-item');
-                let visibleCount = 0;
+            window.buildCategoriesHub = function () {
+                const menuContainer = document.getElementById('menu-container');
+                const hubGrid = document.getElementById('categories-hub-grid');
+                const hubCount = document.getElementById('hub-cat-count');
+                const tabsContainer = document.getElementById('category-tabs');
+                if (!menuContainer || !hubGrid) return;
 
-                items.forEach((item) => {
-                    const text = item.textContent.toLowerCase();
-                    const matches = !q || text.includes(q);
-                    item.classList.toggle('search-hidden', !matches);
-                    if (matches) visibleCount++;
+                const sections = Array.from(menuContainer.querySelectorAll('.menu-sec'));
+                if (!sections.length) return;
+
+                hubGrid.innerHTML = '';
+                if (hubCount) {
+                    hubCount.textContent = `${sections.length} Categories`;
+                }
+
+                sections.forEach((sec, idx) => {
+                    const titleEl = sec.querySelector('.menu-section-title') || sec.querySelector('h3, h2');
+                    const rawTitle = titleEl ? titleEl.textContent.replace('✦', '').trim() : `Category ${idx + 1}`;
+                    const itemCount = sec.querySelectorAll('.menu-item').length;
+                    const iconClass = getCategoryIcon(rawTitle);
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'cat-hub-card';
+                    card.innerHTML = `
+                        <div>
+                            <div class="cat-hub-icon">
+                                <i class="fa-solid ${iconClass}"></i>
+                            </div>
+                            <div class="cat-hub-name">${rawTitle}</div>
+                        </div>
+                        <div class="cat-hub-meta">
+                            <span>${itemCount} ${itemCount === 1 ? 'Item' : 'Items'}</span>
+                            <span class="cat-hub-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => window.selectMainCategory(idx));
+                    hubGrid.appendChild(card);
                 });
 
-                sec.classList.toggle('search-hidden', visibleCount === 0);
-            });
-        };
+                // Inject "All Categories" back button in sticky bar if not present
+                if (tabsContainer && !tabsContainer.querySelector('.back-to-cats-btn')) {
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'back-to-cats-btn';
+                    backBtn.innerHTML = `<i class="fa-solid fa-grid-2"></i><span>All Categories</span>`;
+                    backBtn.addEventListener('click', () => window.showAllCategoriesHub());
+                    tabsContainer.prepend(backBtn);
 
-        window.clearMenuSearch = function () {
-            const input = document.getElementById('menu-search-input');
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
-            window.filterMenuItems('');
-        };
+                    // Bind existing category tab clicks to filter single category
+                    const tabButtons = Array.from(tabsContainer.children).filter(el => !el.classList.contains('back-to-cats-btn'));
+                    tabButtons.forEach((btn, idx) => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            window.selectMainCategory(idx);
+                        });
+                    });
+                }
+            };
+
+            window.selectMainCategory = function (index) {
+                activeCategoryIndex = index;
+                const hub = document.getElementById('main-categories-hub');
+                const navWrapper = document.getElementById('category-nav-wrapper');
+                const menuContainer = document.getElementById('menu-container');
+                const sections = Array.from(menuContainer.querySelectorAll('.menu-sec'));
+                const tabsContainer = document.getElementById('category-tabs');
+
+                if (hub) hub.classList.add('hidden-hub');
+                if (navWrapper) navWrapper.classList.add('active-nav');
+                if (menuContainer) menuContainer.classList.add('active-menu-view');
+
+                sections.forEach((sec, idx) => {
+                    sec.classList.toggle('cat-hidden', idx !== index);
+                    sec.classList.remove('search-hidden');
+                    sec.querySelectorAll('.menu-item').forEach(item => item.classList.remove('search-hidden'));
+                });
+
+                if (tabsContainer) {
+                    const tabButtons = Array.from(tabsContainer.children).filter(el => !el.classList.contains('back-to-cats-btn'));
+                    tabButtons.forEach((btn, idx) => {
+                        btn.classList.toggle('active-cat-pill', idx === index);
+                        if (idx === index) {
+                            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                        }
+                    });
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.showAllCategoriesHub = function () {
+                activeCategoryIndex = null;
+                const hub = document.getElementById('main-categories-hub');
+                const navWrapper = document.getElementById('category-nav-wrapper');
+                const menuContainer = document.getElementById('menu-container');
+                const searchInput = document.getElementById('menu-search-input');
+                const clearBtn = document.getElementById('menu-search-clear');
+
+                if (searchInput) searchInput.value = '';
+                if (clearBtn) clearBtn.classList.remove('visible');
+
+                if (hub) hub.classList.remove('hidden-hub');
+                if (navWrapper) navWrapper.classList.remove('active-nav');
+                if (menuContainer) menuContainer.classList.remove('active-menu-view');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.filterMenuItems = function (query) {
+                const q = (query || '').trim().toLowerCase();
+                const clearBtn = document.getElementById('menu-search-clear');
+                const hub = document.getElementById('main-categories-hub');
+                const navWrapper = document.getElementById('category-nav-wrapper');
+                const menuContainer = document.getElementById('menu-container');
+                const sections = Array.from(menuContainer.querySelectorAll('.menu-sec'));
+
+                if (clearBtn) {
+                    clearBtn.classList.toggle('visible', q.length > 0);
+                }
+
+                if (!q) {
+                    if (activeCategoryIndex !== null) {
+                        window.selectMainCategory(activeCategoryIndex);
+                    } else {
+                        window.showAllCategoriesHub();
+                    }
+                    return;
+                }
+
+                // When searching, hide hub & show matching items across all categories
+                if (hub) hub.classList.add('hidden-hub');
+                if (navWrapper) navWrapper.classList.remove('active-nav');
+                if (menuContainer) menuContainer.classList.add('active-menu-view');
+
+                sections.forEach((sec) => {
+                    sec.classList.remove('cat-hidden');
+                    const items = sec.querySelectorAll('.menu-item');
+                    let visibleCount = 0;
+
+                    items.forEach((item) => {
+                        const text = item.textContent.toLowerCase();
+                        const matches = text.includes(q);
+                        item.classList.toggle('search-hidden', !matches);
+                        if (matches) visibleCount++;
+                    });
+
+                    sec.classList.toggle('search-hidden', visibleCount === 0);
+                });
+            };
+
+            window.clearMenuSearch = function () {
+                const input = document.getElementById('menu-search-input');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+                window.filterMenuItems('');
+            };
+
+            // Watch menu-container until app.js populates the menu sections
+            document.addEventListener('DOMContentLoaded', () => {
+                const menuContainer = document.getElementById('menu-container');
+                if (!menuContainer) return;
+
+                if (menuContainer.querySelectorAll('.menu-sec').length > 0) {
+                    window.buildCategoriesHub();
+                } else {
+                    const observer = new MutationObserver(() => {
+                        if (menuContainer.querySelectorAll('.menu-sec').length > 0) {
+                            window.buildCategoriesHub();
+                            observer.disconnect();
+                        }
+                    });
+                    observer.observe(menuContainer, { childList: true });
+                }
+            });
+        })();
 
         window.openCallModal = function () {
             const tbl = localStorage.getItem('m_tbl');
@@ -953,82 +1461,3 @@
     </script>
 </body>
 </html>
-    <!-- Full Cart Drawer Modal -->
-    <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 flex justify-end hidden backdrop-blur-sm">
-        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl transform transition-transform duration-300">
-            <!-- Drawer Header -->
-            <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-basket-shopping text-amber-700 text-lg"></i>
-                    <h2 class="font-serif font-bold text-lg text-stone-900">Your Order Cart</h2>
-                </div>
-                <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Drawer Body -->
-            <div class="flex-1 overflow-y-auto p-4 space-y-4" id="cart-items-container">
-                <!-- Cart items list -->
-            </div>
-
-            <!-- Customer Details & Order Notes -->
-            <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Your Name <span class="text-red-500">*</span></label>
-                        <input type="text" id="cust-name" placeholder="Required" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Phone Number <span class="text-red-500">*</span></label>
-                        <input type="tel" id="cust-phone" placeholder="Required (10 digits)" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-stone-600 mb-1">Special Cooking Instructions</label>
-                    <input type="text" id="cust-notes" placeholder="e.g. Less spicy, extra cheese..." class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
-                </div>
-            </div>
-
-            <!-- Drawer Footer / Checkout -->
-            <div class="p-4 border-t border-stone-200 bg-white space-y-3">
-                <div class="space-y-1.5 text-sm">
-    <div class="flex justify-between text-stone-600">
-        <span>Subtotal</span>
-        <span id="cart-subtotal">₹0</span>
-    </div>
-    <div class="flex justify-between font-bold text-base text-stone-900 border-t pt-1.5">
-        <span>Grand Total</span>
-        <span id="cart-grand-total" class="text-amber-700">₹0</span>
-    </div>
-</div>
-
-                <div class="grid grid-cols-2 gap-2 pt-2">
-                    <button onclick="window.placeOrder && window.placeOrder('kitchen')" class="bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-bell-concierge"></i> Send to Kitchen
-                    </button>
-                    <button onclick="window.placeOrder && window.placeOrder('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Success Modal -->
-    <div id="success-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
-            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <h3 class="text-2xl font-bold font-serif text-stone-900">Order Placed!</h3>
-            <p class="text-xs text-stone-600" id="success-message">Your order has been successfully sent to the kitchen.</p>
-            <div class="bg-stone-50 p-3 rounded-2xl text-xs text-stone-500 border border-stone-200" id="success-order-id">
-                Order ID: #ORD-12345
-            </div>
-            <button onclick="window.closeSuccessModal && window.closeSuccessModal()" class="w-full bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold py-3 rounded-xl text-sm shadow transition">
-                Order More Items
-            </button>
-        </div>
-    </div>
